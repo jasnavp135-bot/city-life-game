@@ -14,7 +14,7 @@ io.on('connection', socket => {
   });
   socket.on('state', m => {
     if (!room || !m || ![m.x, m.y, m.z, m.a].every(Number.isFinite)) return;
-    socket.volatile.to(room).emit('state', { id: socket.id, name, x: m.x, y: m.y, z: m.z, a: m.a, car: !!m.car });
+    socket.volatile.to(room).emit('state', { id: socket.id, name, x: m.x, y: m.y, z: m.z, a: m.a, car: !!m.car, c: m.c | 0 });
   });
   socket.on('disconnect', () => room && io.to(room).emit('left', socket.id));
 });
